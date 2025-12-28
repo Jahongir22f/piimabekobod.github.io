@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIIMA BEKOBOD - CHSB & DTM</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Auth Page -->
+    <div id="auth-page" class="page active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">PIIMA BEKOBOD</span>
+                </div>
+                
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>📧 Email</label>
+                        <input type="email" id="login-email" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 Password</label>
+                        <input type="password" id="login-password" placeholder="Enter password" required>
+                    </div>
+                    <p class="auth-error" id="login-error"></p>
+                    <button type="submit" class="btn-primary btn-auth">Login</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>👤 Name</label>
+                        <input type="text" id="register-name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>📧 Email</label>
+                        <input type="email" id="register-email" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏫 School / Grade</label>
+                        <input type="text" id="register-school" placeholder="School #1, Grade 11">
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 Password</label>
+                        <input type="password" id="register-password" placeholder="Minimum 6 characters" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 Confirm Password</label>
+                        <input type="password" id="register-confirm" placeholder="Repeat password" required>
+                    </div>
+                    <p class="auth-error" id="register-error"></p>
+                    <button type="submit" class="btn-primary btn-auth">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <div class="container">
+            <header class="header">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">PIIMA BEKOBOD</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-page="home">Home</button>
+                    <button class="nav-btn" data-page="chsb">CHSB Test</button>
+                    <button class="nav-btn" data-page="dtm">DTM Score</button>
+                    <button class="nav-btn" data-page="me">Me</button>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-name" id="user-display-name">👤 Guest</span>
+                    <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </header>
+            
+            <main class="hero">
+                <!-- Animated Background -->
+                <div class="hero-bg">
+                    <div class="floating-shapes">
+                        <span class="shape shape-1">📐</span>
+                        <span class="shape shape-2">🔬</span>
+                        <span class="shape shape-3">📊</span>
+                        <span class="shape shape-4">🌍</span>
+                        <span class="shape shape-5">✏️</span>
+                        <span class="shape shape-6">📚</span>
+                        <span class="shape shape-7">🧮</span>
+                        <span class="shape shape-8">⚡</span>
+                    </div>
+                </div>
+
+                <h1 class="hero-title animate-title">Welcome to <span>PIIMA BEKOBOD</span></h1>
+                <p class="hero-subtitle animate-subtitle">Modern platform for CHSB preparation and DTM Score calculation</p>
+                
+                <!-- Live Stats -->
+                <div class="live-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="1247">0</span>
+                        <span class="stat-label">Students</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="3856">0</span>
+                        <span class="stat-label">Tests Completed</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="87">0</span>
+                        <span class="stat-label">Avg Score %</span>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card card-animated" onclick="navigateTo('chsb')">
+                        <div class="card-glow"></div>
+                        <div class="card-icon">
+                            <span class="icon-main">📝</span>
+                            <span class="icon-pulse"></span>
+                        </div>
+                        <h3>CHSB Test</h3>
+                        <p>50 questions on Algebra, Geometry, Physics and English</p>
+                        <div class="card-footer">
+                            <span class="card-badge">🔥 Popular</span>
+                            <span class="card-arrow">→</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-animated" onclick="navigateTo('dtm')">
+                        <div class="card-glow"></div>
+                        <div class="card-icon">
+                            <span class="icon-main">🎯</span>
+                            <span class="icon-pulse"></span>
+                        </div>
+                        <h3>DTM Score</h3>
+                        <p>Calculate your DTM score based on certificates</p>
+                        <div class="card-footer">
+                            <span class="card-badge">⚡ Quick</span>
+                            <span class="card-arrow">→</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h4>🔴 Live Activity</h4>
+                    <div class="activity-ticker" id="activity-ticker">
+                        <div class="activity-item">
+                            <span class="activity-avatar">👤</span>
+                            <span class="activity-text">Someone just scored <strong>45/50</strong> on CHSB</span>
+                            <span class="activity-time">2 min ago</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- CHSB Page -->
+    <div id="chsb-page" class="page">
+        <div class="container">
+            <header class="header">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">PIIMA BEKOBOD</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn" data-page="home">Home</button>
+                    <button class="nav-btn active" data-page="chsb">CHSB Test</button>
+                    <button class="nav-btn" data-page="dtm">DTM Score</button>
+                    <button class="nav-btn" data-page="me">Me</button>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-name" id="user-display-name-chsb">👤 Guest</span>
+                    <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </header>
+
+            <!-- Code Entry -->
+            <div id="chsb-code-entry" class="chsb-section">
+                <div class="code-card">
+                    <h2>🔐 Enter Access Code</h2>
+                    <p>Get the code from administrator to start the test</p>
+                    <input type="text" id="access-code" placeholder="Enter 6-digit code" maxlength="6">
+                    <button class="btn-primary" onclick="validateCode()">Start Test</button>
+                    <p class="error-msg" id="code-error"></p>
+                </div>
+            </div>
+
+            <!-- Test -->
+            <div id="chsb-test" class="chsb-section hidden">
+                <div class="test-header">
+                    <div class="test-info">
+                        <span id="current-subject">Algebra</span>
+                        <span id="question-counter">Question 1 / 50</span>
+                    </div>
+                    <div class="timer" id="timer">45:00</div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <!-- Question Navigator -->
+                <div class="question-navigator" id="question-navigator"></div>
+
+                <div class="question-card" id="question-card">
+                    <h3 id="question-text">Loading question...</h3>
+                    <div class="options" id="options-container"></div>
+                </div>
+
+                <div class="test-navigation">
+                    <button class="btn-secondary" id="prev-btn" onclick="prevQuestion()">← Back</button>
+                    <button class="btn-primary" id="next-btn" onclick="nextQuestion()">Next →</button>
+                    <button class="btn-finish hidden" id="finish-btn" onclick="finishTest()">Finish Test</button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="chsb-results" class="chsb-section hidden">
+                <div class="results-container">
+                    <h2>🎉 Test Results</h2>
+                    
+                    <div class="score-main">
+                        <div class="score-circle">
+                            <canvas id="score-chart" width="200" height="200"></canvas>
+                            <div class="score-text">
+                                <span id="total-score">0</span>
+                                <span class="score-max">/ 50</span>
+                            </div>
+                        </div>
+                        <div class="score-percentage" id="overall-percentage">0%</div>
+                    </div>
+
+                    <div class="subjects-breakdown">
+                        <h3>Results by Subject</h3>
+                        
+                        <div class="subject-item">
+                            <div class="subject-header">
+                                <span>📐 Algebra (1–12)</span>
+                                <span id="algebra-score">0/12 (0%)</span>
+                            </div>
+                            <div class="subject-bar">
+                                <div class="subject-fill" id="algebra-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="subject-item">
+                            <div class="subject-header">
+                                <span>📏 Geometry (13–20)</span>
+                                <span id="geometry-score">0/8 (0%)</span>
+                            </div>
+                            <div class="subject-bar">
+                                <div class="subject-fill" id="geometry-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="subject-item">
+                            <div class="subject-header">
+                                <span>⚡ Physics (21–36)</span>
+                                <span id="physics-score">0/16 (0%)</span>
+                            </div>
+                            <div class="subject-bar">
+                                <div class="subject-fill" id="physics-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="subject-item">
+                            <div class="subject-header">
+                                <span>🌍 English (37–50)</span>
+                                <span id="english-score">0/14 (0%)</span>
+                            </div>
+                            <div class="subject-bar">
+                                <div class="subject-fill" id="english-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-section">
+                        <h3>🤖 AI Analysis</h3>
+                        <div class="analysis-card" id="ai-analysis">
+                            <div class="analysis-item strengths">
+                                <h4>💪 Strengths</h4>
+                                <p id="strengths-text"></p>
+                            </div>
+                            <div class="analysis-item weaknesses">
+                                <h4>📚 Weak Areas</h4>
+                                <p id="weaknesses-text"></p>
+                            </div>
+                            <div class="analysis-item recommendations">
+                                <h4>💡 Recommendations</h4>
+                                <p id="recommendations-text"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn-primary" onclick="restartTest()">🔄 Try Again</button>
+                        <button class="btn-secondary" onclick="navigateTo('home')">🏠 Back to Home</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DTM Score Page -->
+    <div id="dtm-page" class="page">
+        <div class="container">
+            <header class="header">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">PIIMA BEKOBOD</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn" data-page="home">Home</button>
+                    <button class="nav-btn" data-page="chsb">CHSB Test</button>
+                    <button class="nav-btn active" data-page="dtm">DTM Score</button>
+                    <button class="nav-btn" data-page="me">Me</button>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-name" id="user-display-name-dtm">👤 Guest</span>
+                    <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </header>
+
+            <div class="dtm-container">
+                <h2>🎯 DTM Score Calculator</h2>
+                <p class="dtm-subtitle">Calculate your score based on certificates</p>
+
+                <form id="dtm-form" class="dtm-form">
+                    <!-- Mathematics -->
+                    <div class="form-group">
+                        <label>📊 Mathematics</label>
+                        <div class="form-row">
+                            <select id="math-cert" onchange="toggleMathPercent()">
+                                <option value="none">No certificate</option>
+                                <option value="C">C</option>
+                                <option value="C+">C+</option>
+                                <option value="B">B</option>
+                                <option value="B+">B+</option>
+                                <option value="A">A</option>
+                                <option value="A+">A+</option>
+                            </select>
+                            <input type="number" id="math-percent" placeholder="Percent (0-100)" min="0" max="100" disabled>
+                        </div>
+                        <span class="form-hint">Maximum: 104 points</span>
+                    </div>
+
+                    <!-- English -->
+                    <div class="form-group">
+                        <label>🌍 English Proficiency</label>
+                        <select id="english-cert">
+                            <option value="none">No certificate</option>
+                            <option value="B1">B1</option>
+                            <option value="B2">B2</option>
+                            <option value="C1">C1</option>
+                        </select>
+                        <span class="form-hint">B2/C1 = 63 points, B1/none = 0 points</span>
+                    </div>
+
+                    <!-- History -->
+                    <div class="form-group">
+                        <label>📜 History</label>
+                        <select id="history-cert">
+                            <option value="none">No certificate</option>
+                            <option value="C">C</option>
+                            <option value="C+">C+</option>
+                            <option value="B">B</option>
+                            <option value="B+">B+</option>
+                            <option value="A">A</option>
+                            <option value="A+">A+</option>
+                        </select>
+                        <span class="form-hint">Any certificate = 11 points</span>
+                    </div>
+
+                    <!-- Ona Tili -->
+                    <div class="form-group">
+                        <label>📖 Ona Tili</label>
+                        <select id="onatili-cert">
+                            <option value="none">No certificate</option>
+                            <option value="C">C</option>
+                            <option value="C+">C+</option>
+                            <option value="B">B</option>
+                            <option value="B+">B+</option>
+                            <option value="A">A</option>
+                            <option value="A+">A+</option>
+                        </select>
+                        <span class="form-hint">Any certificate = 11 points</span>
+                    </div>
+
+                    <button type="button" class="btn-primary btn-calculate" onclick="calculateDTM()">
+                        🧮 Calculate DTM Score
+                    </button>
+                </form>
+
+                <div id="dtm-result" class="dtm-result hidden">
+                    <div class="dtm-score-display">
+                        <span class="dtm-label">Your DTM Score:</span>
+                        <span class="dtm-value" id="dtm-total">0</span>
+                        <span class="dtm-max">/ 189</span>
+                    </div>
+                    <div class="dtm-breakdown" id="dtm-breakdown"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Me Profile Page -->
+    <div id="me-page" class="page">
+        <div class="container">
+            <header class="header">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">PIIMA BEKOBOD</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn" data-page="home">Home</button>
+                    <button class="nav-btn" data-page="chsb">CHSB Test</button>
+                    <button class="nav-btn" data-page="dtm">DTM Score</button>
+                    <button class="nav-btn active" data-page="me">Me</button>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-name" id="user-display-name-me">👤 Guest</span>
+                    <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </header>
+
+            <div class="profile-container">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-cover"></div>
+                    <div class="profile-info">
+                        <div class="profile-avatar" id="profile-avatar">
+                            <span>👤</span>
+                            <label class="avatar-upload" for="avatar-input">📷</label>
+                            <input type="file" id="avatar-input" accept="image/*" onchange="uploadAvatar(event)" hidden>
+                        </div>
+                        <div class="profile-details">
+                            <h1 id="profile-name">Your Name</h1>
+                            <p id="profile-school">School / Grade</p>
+                            <p class="profile-email" id="profile-email">email@example.com</p>
+                            <div class="profile-major">
+                                <span class="major-badge" id="major-badge" onclick="openChangeMajor()">
+                                    <span id="major-badge-icon">🎓</span>
+                                    <span id="major-badge-text">Select Major</span>
+                                    <span class="major-change-icon">✏️</span>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn-edit-profile" onclick="openEditProfile()">✏️ Edit Profile</button>
+                    </div>
+                </div>
+
+                <!-- Profile Navigation -->
+                <div class="profile-nav">
+                    <button class="profile-nav-btn active" onclick="switchProfileTab('certificates')">📜 Certificates</button>
+                    <button class="profile-nav-btn" onclick="switchProfileTab('interests')">💡 Interests</button>
+                    <button class="profile-nav-btn" onclick="switchProfileTab('skills')">🛠️ Skills</button>
+                    <button class="profile-nav-btn" onclick="switchProfileTab('projects')">📁 Projects</button>
+                </div>
+
+                <!-- Certificates Section -->
+                <div id="certificates-section" class="profile-section active">
+                    <h2>📜 My Certificates</h2>
+                    
+                    <!-- Matematika Milliy -->
+                    <div class="cert-category">
+                        <div class="cert-header" onclick="toggleCertCategory('math')">
+                            <span>📊 Matematika Milliy</span>
+                            <span class="cert-count" id="math-cert-count">0</span>
+                            <span class="cert-toggle">▼</span>
+                        </div>
+                        <div class="cert-content" id="math-certs">
+                            <div class="cert-upload-area" onclick="document.getElementById('math-cert-input').click()">
+                                <span class="upload-icon">📤</span>
+                                <p>Click to upload certificate</p>
+                                <span class="upload-hint">JPG, PNG, PDF up to 5MB</span>
+                                <input type="file" id="math-cert-input" accept="image/*,.pdf" onchange="uploadCertificate(event, 'math')" hidden multiple>
+                            </div>
+                            <div class="cert-gallery" id="math-gallery"></div>
+                        </div>
+                    </div>
+
+                    <!-- CEFR -->
+                    <div class="cert-category">
+                        <div class="cert-header" onclick="toggleCertCategory('cefr')">
+                            <span>🌍 CEFR (English)</span>
+                            <span class="cert-count" id="cefr-cert-count">0</span>
+                            <span class="cert-toggle">▼</span>
+                        </div>
+                        <div class="cert-content" id="cefr-certs">
+                            <div class="cert-upload-area" onclick="document.getElementById('cefr-cert-input').click()">
+                                <span class="upload-icon">📤</span>
+                                <p>Click to upload certificate</p>
+                                <span class="upload-hint">JPG, PNG, PDF up to 5MB</span>
+                                <input type="file" id="cefr-cert-input" accept="image/*,.pdf" onchange="uploadCertificate(event, 'cefr')" hidden multiple>
+                            </div>
+                            <div class="cert-gallery" id="cefr-gallery"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tarix Milliy -->
+                    <div class="cert-category">
+                        <div class="cert-header" onclick="toggleCertCategory('history')">
+                            <span>📜 Tarix Milliy</span>
+                            <span class="cert-count" id="history-cert-count">0</span>
+                            <span class="cert-toggle">▼</span>
+                        </div>
+                        <div class="cert-content" id="history-certs">
+                            <div class="cert-upload-area" onclick="document.getElementById('history-cert-input').click()">
+                                <span class="upload-icon">📤</span>
+                                <p>Click to upload certificate</p>
+                                <span class="upload-hint">JPG, PNG, PDF up to 5MB</span>
+                                <input type="file" id="history-cert-input" accept="image/*,.pdf" onchange="uploadCertificate(event, 'history')" hidden multiple>
+                            </div>
+                            <div class="cert-gallery" id="history-gallery"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ona Tili Milliy -->
+                    <div class="cert-category">
+                        <div class="cert-header" onclick="toggleCertCategory('onatili')">
+                            <span>📖 Ona Tili Milliy</span>
+                            <span class="cert-count" id="onatili-cert-count">0</span>
+                            <span class="cert-toggle">▼</span>
+                        </div>
+                        <div class="cert-content" id="onatili-certs">
+                            <div class="cert-upload-area" onclick="document.getElementById('onatili-cert-input').click()">
+                                <span class="upload-icon">📤</span>
+                                <p>Click to upload certificate</p>
+                                <span class="upload-hint">JPG, PNG, PDF up to 5MB</span>
+                                <input type="file" id="onatili-cert-input" accept="image/*,.pdf" onchange="uploadCertificate(event, 'onatili')" hidden multiple>
+                            </div>
+                            <div class="cert-gallery" id="onatili-gallery"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interests Section -->
+                <div id="interests-section" class="profile-section">
+                    <h2>💡 My Interests</h2>
+                    <div class="interests-container">
+                        <div class="interests-list" id="interests-list"></div>
+                        <div class="add-interest">
+                            <input type="text" id="new-interest" placeholder="Add new interest..." maxlength="30">
+                            <button class="btn-add" onclick="addInterest()">+</button>
+                        </div>
+                        <div class="interest-suggestions">
+                            <span class="suggestion-label">Suggestions:</span>
+                            <button class="suggestion-btn" onclick="addSuggestedInterest('Mathematics')">Mathematics</button>
+                            <button class="suggestion-btn" onclick="addSuggestedInterest('Physics')">Physics</button>
+                            <button class="suggestion-btn" onclick="addSuggestedInterest('Programming')">Programming</button>
+                            <button class="suggestion-btn" onclick="addSuggestedInterest('Languages')">Languages</button>
+                            <button class="suggestion-btn" onclick="addSuggestedInterest('Music')">Music</button>
+                            <button class="suggestion-btn" onclick="addSuggestedInterest('Sports')">Sports</button>
+                            <button class="suggestion-btn" onclick="addSuggestedInterest('Art')">Art</button>
+                            <button class="suggestion-btn" onclick="addSuggestedInterest('Reading')">Reading</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Section -->
+                <div id="skills-section" class="profile-section">
+                    <h2>🛠️ My Skills</h2>
+                    <div class="skills-container">
+                        <div class="skills-list" id="skills-list"></div>
+                        <div class="add-skill">
+                            <input type="text" id="new-skill-name" placeholder="Skill name..." maxlength="30">
+                            <select id="new-skill-level">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                            <button class="btn-add" onclick="addSkill()">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Section -->
+                <div id="projects-section" class="profile-section">
+                    <h2>📁 My Projects</h2>
+                    <div class="projects-container">
+                        <div class="projects-list" id="projects-list"></div>
+                        <button class="btn-add-project" onclick="openAddProject()">+ Add New Project</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div id="project-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📁 Add New Project</h3>
+                <button class="modal-close" onclick="closeProjectModal()">×</button>
+            </div>
+            <form id="project-form" onsubmit="saveProject(event)">
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" id="project-title" placeholder="My Awesome Project" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="project-description" placeholder="Describe your project..." rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Technologies Used</label>
+                    <input type="text" id="project-tech" placeholder="HTML, CSS, JavaScript...">
+                </div>
+                <div class="form-group">
+                    <label>Project Link (optional)</label>
+                    <input type="url" id="project-link" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Project Image</label>
+                    <div class="project-image-upload" onclick="document.getElementById('project-image-input').click()">
+                        <span id="project-image-preview">📷 Click to upload image</span>
+                        <input type="file" id="project-image-input" accept="image/*" onchange="previewProjectImage(event)" hidden>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeProjectModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✏️ Edit Profile</h3>
+                <button class="modal-close" onclick="closeEditProfile()">×</button>
+            </div>
+            <form id="edit-profile-form" onsubmit="saveProfile(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="edit-name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label>School / Grade</label>
+                    <input type="text" id="edit-school" placeholder="School #1, Grade 11">
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="edit-bio" placeholder="Tell us about yourself..." rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEditProfile()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Major Selection Modal -->
+    <div id="major-modal" class="modal hidden">
+        <div class="modal-content modal-major">
+            <div class="modal-header">
+                <h3>🎓 Select Your Major</h3>
+                <button class="modal-close" id="major-close-btn" onclick="closeMajorModal()" style="display: none;">×</button>
+            </div>
+            <div class="major-selection">
+                <p class="major-subtitle">Choose your study direction</p>
+                
+                <div class="major-options">
+                    <div class="major-card" id="major-aniq" onclick="selectMajor('aniq')">
+                        <div class="major-icon">📐</div>
+                        <h4>ANIQ FANLAR</h4>
+                        <p>Algebra, Geometry, Physics, English</p>
+                        <ul class="major-features">
+                            <li>✓ CHSB Test (Math & Physics)</li>
+                            <li>✓ DTM Score Calculator</li>
+                        </ul>
+                        <span class="major-selected-badge">✓ Selected</span>
+                    </div>
+                    
+                    <div class="major-card" id="major-tabiiy" onclick="selectMajor('tabiiy')">
+                        <div class="major-icon">🧬</div>
+                        <h4>TABIIY FANLAR</h4>
+                        <p>Biology, Chemistry, English</p>
+                        <ul class="major-features">
+                            <li>✓ CHSB Test (Bio & Chem)</li>
+                            <li>✗ DTM Score (not available)</li>
+                        </ul>
+                        <span class="major-selected-badge">✓ Selected</span>
+                    </div>
+                </div>
+                
+                <p class="major-hint" id="major-hint">⚠️ You must select a major to continue</p>
+                <p class="major-change-hint" id="major-change-hint" style="display: none;">💡 Click on a different major to change your selection</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DTM Not Available Modal -->
+    <div id="dtm-blocked-modal" class="modal hidden">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>🚫 Access Restricted</h3>
+                <button class="modal-close" onclick="closeDTMBlockedModal()">×</button>
+            </div>
+            <div class="dtm-blocked-content">
+                <span class="blocked-icon">🔒</span>
+                <p>DTM Score Calculator is <strong>not available</strong> for Tabiiy Fanlar students.</p>
+                <p class="blocked-hint">This feature is only available for Aniq Fanlar direction.</p>
+                <button class="btn-primary" onclick="closeDTMBlockedModal()">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Preview Modal -->
+    <div id="cert-preview-modal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>📜 Certificate Preview</h3>
+                <button class="modal-close" onclick="closeCertPreview()">×</button>
+            </div>
+            <div class="cert-preview-content">
+                <img id="cert-preview-image" src="" alt="Certificate">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeCertPreview()">Close</button>
+                <button class="btn-danger" onclick="deleteCertificate()">🗑️ Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Warning -->
+    <div id="fullscreen-warning" class="fullscreen-warning hidden">
+        <div class="warning-content">
+            <span class="warning-icon">⚠️</span>
+            <h3>Warning!</h3>
+            <p>You exited fullscreen mode. Enter the code to continue or the test will be terminated.</p>
+            <input type="text" id="fullscreen-code" class="fullscreen-code-input" placeholder="Enter code" maxlength="6">
+            <p class="error-msg" id="fullscreen-code-error"></p>
+            <div class="warning-buttons">
+                <button class="btn-primary" onclick="validateFullscreenCode()">Continue Test</button>
+                <button class="btn-secondary" onclick="finishTestImmediately()">End Test</button>
+            </div>
+            <p class="warning-timer">Time remaining: <span id="fullscreen-timer">30</span> seconds</p>
+        </div>
+    </div>
+
+    <!-- Tab Warning -->
+    <div id="tab-warning" class="tab-warning hidden">
+        <div class="warning-content">
+            <span class="warning-icon">🚫</span>
+            <h3>Warning!</h3>
+            <p>Switching tabs is not allowed during the test!</p>
+            <p class="warning-count">Warnings left: <span id="warnings-left">2</span></p>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
